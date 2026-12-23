@@ -4,6 +4,8 @@ A focused single-business invoicing app for service businesses: manage customers
 
 Built as a **design-first, container-first MVP** with Next.js, shadcn/ui, SQLite, and Podman.
 
+![Ledgerly — Invoices overview](docs/invoices.png)
+
 ## What is included
 
 - **Customers** — create, edit, archive/restore, search, and delete only when unused. Create/edit/archive/restore all run in a responsive modal from the list; direct edit/detail pages remain available for delete controls and bookmarks.
