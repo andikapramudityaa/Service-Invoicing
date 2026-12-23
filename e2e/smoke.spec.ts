@@ -321,6 +321,38 @@ test("customers and services can be created and edited in responsive modals, and
   await expect(page.getByText("$205.00").first()).toBeVisible();
 });
 
+test("desktop sidebar collapses to an icon rail, shows tooltips, and persists", async ({ page }) => {
+  await login(page);
+  const sidebar = page.locator("#app-sidebar");
+  await expect(sidebar).toBeVisible();
+  const width = async () => Math.round((await sidebar.boundingBox())?.width ?? 0);
+  expect(await width()).toBe(240);
+
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await expect.poll(width).toBe(72);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("ledgerly:sidebar:collapsed")))
+    .toBe("true");
+
+  await page.getByRole("link", { name: "Invoices", exact: true }).hover();
+  await expect(page.getByRole("tooltip")).toHaveText("Invoices");
+
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Expand sidebar" })).toBeVisible();
+  await expect.poll(width).toBe(72);
+
+  await page.getByRole("button", { name: "Expand sidebar" }).click();
+  await expect.poll(width).toBe(240);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("ledgerly:sidebar:collapsed")))
+    .toBe("false");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(sidebar).toBeHidden();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
 test("theme toggle switches dark mode and persists the choice", async ({ page }) => {
   await login(page);
   const html = page.locator("html");
