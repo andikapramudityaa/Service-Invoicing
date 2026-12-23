@@ -268,16 +268,6 @@ e2e/                       Playwright smoke suite + global seed setup
 
 Authorization has no middleware layer: the authenticated route-group layout, every server action, and the PDF route check the signed session cookie directly.
 
-## Notes and limits
-
-- **Light and dark themes** built from shared tokens; the theme menu defaults to System and stores the choice in `localStorage`.
-- **Single admin, single business, single currency.** No multi-user roles, multi-tenancy, or per-invoice currency switching.
-- **No payment gateway** — payments are recorded manually. Card/bank references are free text.
-- **No email sending, recurring invoices, estimates, discounts, credit notes, refunds, time tracking, inventory, or accounting integrations.**
-- **No audit log** for edits/removals beyond timestamps and the void reason.
-- **Security hardening for the live deployment**: set `COOKIE_SECURE=true` behind HTTPS, use strong unique secrets, and restrict network access at the ingress/proxy. The app intentionally has no password reset flow; rotate the hash via `.env` and restart.
-- The Next.js dev indicator and hot-reload websockets are development-only; production through Podman does not show them.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
