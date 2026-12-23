@@ -23,14 +23,18 @@ Built as a **design-first, container-first MVP** with Next.js, shadcn/ui, SQLite
 
 ## Design
 
-Figma file: [Service & Invoicing — Product Design](https://www.figma.com/design/mNungI1JFhVYobaSBhswbT)
+Penpot file: [Ledgerly — Service & Invoicing Design](https://design.penpot.app/?screen=workspace&team-id=fd558256-f8c8-8184-8008-c106854a5dd3&file-id=f58314f6-2d68-802a-8009-244e9958e5aa&page-id=f58314f6-2d68-802a-8009-244e9958e5ab)
 
-The design system uses shadcn/ui naming and tokens that map directly to `src/app/globals.css`:
+The initial Figma exploration has been moved to Penpot and completed there. The design system uses shadcn/ui naming and semantic tokens that map directly to `src/app/globals.css`:
 
-- **Foundations**: 41 color variables, radius tokens, Inter type scale (36 / 30 / 24 / 20 / 18 / 16 / 14 / 12), spacing and status pairings.
-- **Components**: Button (5 variants × 2 sizes), Badge (6 tones), Input (4 states), SummaryCard, plus composed patterns.
-- **Screens completed in Figma**: cover, Foundations, Components, Login, Invoices overview, Invoice draft editor, and Finalized invoice (desktop).
-- **Known limitation**: Figma's Starter plan hit its MCP tool-call limit before the Customers, Services, Settings, mobile, and state/prototype frames could be drawn. Those surfaces in the app follow the completed shadcn-based system rather than separate approved frames. The app's mobile layout, dialogs, sheets, empty states, validation, and toasts were built and visually checked from the foundations/components above.
+- **Cover** — brand framing, value proposition and product preview.
+- **Foundations** — light and dark color tokens, five status tones, type scale, radii, spacing and motion primitives, plus 52 local Penpot color styles.
+- **Components** — Button (variants, sizes, icon pairings), Input (default / focus / error / disabled), Select, Textarea, segmented tabs, Badges, notices, SummaryCard, navigation items, toast and the responsive dialog pattern.
+- **Desktop screens** — Login, Invoices overview, New invoice draft, Finalized invoice detail, Customers, Services, Settings, and the Customer edit modal state.
+- **Mobile screens** — Invoices overview, navigation sheet, Customers list, and the responsive Customer edit modal.
+- **Dark & states** — dark-mode Invoices overview and the collapsed icon-rail sidebar state.
+
+All screens were built from the live UI and design tokens, then exported and visually checked in Penpot. Inter Tight is used in Penpot as a stand-in for Inter; PDFs keep their light print palette.
 
 ## Stack
 
