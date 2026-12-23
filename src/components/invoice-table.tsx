@@ -23,8 +23,8 @@ export function InvoiceTable({ items }: { items: InvoiceListItem[] }) {
     {
       key: "number",
       label: "Invoice",
-      defaultWidth: 0.12,
-      minWidth: 84,
+      defaultWidth: 0.14,
+      minWidth: 92,
       sortable: true,
       sortValue: (item) => item.number ?? `Draft ${item.id}`,
       render: (item) => {
@@ -45,8 +45,8 @@ export function InvoiceTable({ items }: { items: InvoiceListItem[] }) {
     {
       key: "customer",
       label: "Customer",
-      defaultWidth: 0.185,
-      minWidth: 120,
+      defaultWidth: 0.17,
+      minWidth: 110,
       sortable: true,
       sortValue: (item) => item.customerName,
       render: (item) => (
@@ -58,7 +58,7 @@ export function InvoiceTable({ items }: { items: InvoiceListItem[] }) {
     {
       key: "due",
       label: "Due",
-      defaultWidth: 0.19,
+      defaultWidth: 0.185,
       minWidth: 122,
       sortable: true,
       sortValue: (item) => item.dueDate,

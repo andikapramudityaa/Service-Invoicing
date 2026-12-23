@@ -39,6 +39,12 @@ function buildDefaultWidths<T>(columns: DataTableColumn<T>[]): Record<string, nu
   );
 }
 
+function cellPadding(index: number, key: string): string {
+  if (key === "action") return "px-1.5";
+  if (index === 0) return "pl-4 pr-2 xl:pl-5 xl:pr-3";
+  return "px-2 xl:px-3";
+}
+
 export function DataTable<T>({
   tableId,
   ariaLabel,
@@ -260,7 +266,7 @@ export function DataTable<T>({
                     : column.align === "center"
                       ? "justify-center text-center"
                       : "justify-start text-left";
-                const padded = column.key === "action" ? "px-1.5" : "px-2 xl:px-3";
+                const padded = cellPadding(index, column.key);
                 return (
                   <th
                     key={column.key}
@@ -341,12 +347,12 @@ export function DataTable<T>({
                 key={getRowKey(row)}
                 className="border-b border-border transition-colors duration-150 last:border-0 hover:bg-muted/40"
               >
-                {columns.map((column) => (
+                {columns.map((column, index) => (
                   <td
                     key={column.key}
                     className={cn(
                       "py-4 align-middle",
-                      column.key === "action" ? "px-1.5" : "px-2 xl:px-3",
+                      cellPadding(index, column.key),
                       column.align === "right" && "text-right",
                       column.align === "center" && "text-center",
                     )}
