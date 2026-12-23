@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+data
+test-results
+playwright-report
+coverage
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+e2e
+PLAN.md
+README.md
+AGENTS.md
+Containerfile
+compose.yaml
