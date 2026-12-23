@@ -264,7 +264,6 @@ src/
   middleware: none — authorization is enforced in the authenticated layout, actions, and PDF route
 drizzle/                   SQL migration + journal
 e2e/                       Playwright smoke suite + global seed setup
-PLAN.md                    agreed MVP plan
 ```
 
 Authorization has no middleware layer: the authenticated route-group layout, every server action, and the PDF route check the signed session cookie directly.
@@ -278,3 +277,7 @@ Authorization has no middleware layer: the authenticated route-group layout, eve
 - **No audit log** for edits/removals beyond timestamps and the void reason.
 - **Security hardening for the live deployment**: set `COOKIE_SECURE=true` behind HTTPS, use strong unique secrets, and restrict network access at the ingress/proxy. The app intentionally has no password reset flow; rotate the hash via `.env` and restart.
 - The Next.js dev indicator and hot-reload websockets are development-only; production through Podman does not show them.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
