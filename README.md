@@ -61,8 +61,8 @@ Edit `.env`:
 ```dotenv
 DATABASE_PATH=./data/app.db
 SESSION_SECRET=<at-least-32-random-characters>
-ADMIN_EMAIL=you@example.com
-ADMIN_NAME=Your Name
+ADMIN_EMAIL=admin@example.com
+ADMIN_NAME=Administrator
 ADMIN_PASSWORD_HASH=<output from the command below>
 COOKIE_SECURE=false
 ```
@@ -97,7 +97,7 @@ The SQLite database directory is created automatically and pending Drizzle migra
 
 ### Local demo state used in this workspace
 
-The untracked local `.env` is configured with the demo admin and `npm run db:seed` creates six customers, six services, and six invoices across unpaid, partially paid, paid, and overdue states. Use the credentials from your own `.env`; if you are continuing from the prepared workspace, the local demo login is `maya@northstar.studio` / `ledgerly-demo`. Do not ship those values to a real deployment.
+The untracked local `.env` is configured with the demo admin and `npm run db:seed` creates six customers, six services, and six invoices across unpaid, partially paid, paid, and overdue states. Use the credentials from your own `.env`; if you are continuing from the prepared workspace, the local demo login is `admin@example.com` / `ledgerly-demo`. Do not ship those values to a real deployment.
 
 `npm run db:seed` **deletes and recreates** customers, services, invoices, lines, payments, and resets settings. Never run it against production data.
 

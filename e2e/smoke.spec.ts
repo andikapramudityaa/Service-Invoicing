@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.describe.configure({ mode: "serial" });
 
-const ADMIN_EMAIL = "maya@northstar.studio";
+const ADMIN_EMAIL = "admin@example.com";
 const ADMIN_PASSWORD = "ledgerly-demo";
 
 async function login(page: Page): Promise<void> {
