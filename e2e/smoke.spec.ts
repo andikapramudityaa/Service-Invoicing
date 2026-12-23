@@ -321,6 +321,80 @@ test("customers and services can be created and edited in responsive modals, and
   await expect(page.getByText("$205.00").first()).toBeVisible();
 });
 
+test("customers and services can be archived and restored from edit modals", async ({ page }) => {
+  await login(page);
+  await page.goto("/customers");
+
+  await page.getByRole("button", { name: "Edit Harbor & Co." }).click();
+  let dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Archive", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("link", { name: "Harbor & Co.", exact: true })).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Archived", exact: true }).click();
+  await page.waitForURL(/\/customers\?view=archived$/);
+  await expect(page.getByRole("link", { name: "Harbor & Co.", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit Harbor & Co." }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("No archived customers found.")).toBeVisible();
+
+  await page.goto("/customers");
+  await expect(page.getByRole("link", { name: "Harbor & Co.", exact: true })).toBeVisible();
+
+  await page.goto("/services");
+  await page.getByRole("button", { name: "Edit Design system audit" }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Archive", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("link", { name: "Design system audit", exact: true })).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Archived", exact: true }).click();
+  await page.waitForURL(/\/services\?view=archived$/);
+  await expect(page.getByRole("link", { name: "Design system audit", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit Design system audit" }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("link", { name: "Design system audit", exact: true })).toHaveCount(0);
+
+  await page.goto("/services");
+  await expect(page.getByRole("link", { name: "Design system audit", exact: true })).toBeVisible();
+});
+
+test("new invoice keeps a usable line-item description width and clears the last line", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await login(page);
+  await page.goto("/invoices/new");
+
+  await page.locator("#invoice-customer").click();
+  await page.getByRole("option", { name: "Lumen Labs", exact: true }).click();
+  await page.getByRole("button", { name: "Add service" }).click();
+  await page.getByRole("menuitem", { name: /Design system audit/ }).click();
+
+  const description = page.locator('input[aria-label="Line 1 description"]:visible');
+  const quantity = page.locator('input[aria-label="Line 1 quantity"]:visible');
+  const unitPrice = page.locator('input[aria-label="Line 1 unit price"]:visible');
+  await expect(description).toHaveValue("Design system audit");
+  const descriptionBox = await description.boundingBox();
+  expect(descriptionBox?.width ?? 0).toBeGreaterThan(300);
+
+  await page.getByRole("button", { name: "Clear line 1" }).click();
+  await expect(description).toHaveValue("");
+  await expect(quantity).toHaveValue("1");
+  await expect(unitPrice).toHaveValue("");
+  await expect(page.getByText("1 item")).toBeVisible();
+
+  await description.fill("Custom consulting");
+  await unitPrice.fill("125.00");
+  await expect(description).toHaveValue("Custom consulting");
+});
+
 test("desktop sidebar collapses to an icon rail, shows tooltips, and persists", async ({ page }) => {
   await login(page);
   const sidebar = page.locator("#app-sidebar");

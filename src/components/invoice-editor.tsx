@@ -196,7 +196,12 @@ export function InvoiceEditor({
   }
 
   function removeLine(key: string) {
-    setLines((current) => (current.length > 1 ? current.filter((line) => line.key !== key) : current));
+    setLines((current) => {
+      if (current.length > 1) return current.filter((line) => line.key !== key);
+      const only = current[0];
+      const blank = makeEmptyLine(defaultTaxRateBps);
+      return only ? [{ ...blank, key: only.key }] : current;
+    });
   }
 
   function buildDraftPayload(): { draft: InvoiceDraftInput | null; errors: string[] } {
@@ -360,7 +365,7 @@ export function InvoiceEditor({
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <div className="grid grid-cols-1 gap-5 min-[1360px]:grid-cols-[minmax(0,1fr)_320px] min-[1360px]:items-start">
         <div className="flex min-w-0 flex-col gap-5">
           <section className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">
             <div className="flex flex-col gap-1.5">
@@ -438,7 +443,7 @@ export function InvoiceEditor({
               </span>
             </div>
 
-            <div className="hidden md:grid md:grid-cols-[minmax(0,1fr)_72px_112px_104px_104px_36px] md:gap-2 md:px-0.5">
+            <div className="hidden md:grid md:grid-cols-[minmax(0,1fr)_64px_104px_96px_96px_36px] md:gap-2 md:px-0.5">
               <div className="text-xs font-medium text-muted-foreground">Description</div>
               <div className="text-right text-xs font-medium text-muted-foreground">Qty</div>
               <div className="text-right text-xs font-medium text-muted-foreground">Unit price</div>
@@ -470,7 +475,7 @@ export function InvoiceEditor({
                           onChange={(event) =>
                             updateLine(line.key, { description: event.target.value })
                           }
-                          placeholder="Service or item description"
+                          placeholder="Describe the service or item"
                           aria-label={`Line ${index + 1} description`}
                           aria-invalid={descriptionInvalid || undefined}
                           disabled={busy}
@@ -538,21 +543,24 @@ export function InvoiceEditor({
                           variant="ghost"
                           size="icon-sm"
                           onClick={() => removeLine(line.key)}
-                          disabled={lines.length <= 1 || busy}
-                          aria-label={`Remove line ${index + 1}`}
+                          disabled={busy}
+                          aria-label={
+                            lines.length === 1 ? `Clear line ${index + 1}` : `Remove line ${index + 1}`
+                          }
+                          title={lines.length === 1 ? "Clear line" : "Remove line"}
                         >
                           <Trash2 />
                         </Button>
                       </div>
                     </div>
 
-                    <div className="hidden md:grid md:grid-cols-[minmax(0,1fr)_72px_112px_104px_104px_36px] md:items-start md:gap-2">
+                    <div className="hidden md:grid md:grid-cols-[minmax(0,1fr)_64px_104px_96px_96px_36px] md:items-start md:gap-2">
                       <Input
                         value={line.description}
                         onChange={(event) =>
                           updateLine(line.key, { description: event.target.value })
                         }
-                        placeholder="Service or item description"
+                        placeholder="Describe the service or item"
                         aria-label={`Line ${index + 1} description`}
                         aria-invalid={descriptionInvalid || undefined}
                         disabled={busy}
@@ -602,10 +610,13 @@ export function InvoiceEditor({
                       <Button
                         type="button"
                         variant="ghost"
-                        size="icon"
+                        size="icon-sm"
                         onClick={() => removeLine(line.key)}
-                        disabled={lines.length <= 1 || busy}
-                        aria-label={`Remove line ${index + 1}`}
+                        disabled={busy}
+                        aria-label={
+                          lines.length === 1 ? `Clear line ${index + 1}` : `Remove line ${index + 1}`
+                        }
+                        title={lines.length === 1 ? "Clear line" : "Remove line"}
                       >
                         <Trash2 />
                       </Button>
@@ -665,7 +676,7 @@ export function InvoiceEditor({
           </section>
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
+        <aside className="flex flex-col gap-4 min-[1360px]:sticky min-[1360px]:top-24">
           <section className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
             <h2 className="text-lg font-semibold tracking-[-0.01em] text-foreground">Summary</h2>
             <div className="flex items-center justify-between text-sm">
