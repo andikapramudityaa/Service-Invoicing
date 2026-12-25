@@ -21,9 +21,9 @@ Setup, architecture, operations, and maintenance notes for Ledgerly. For the pro
 
 ## Design file
 
-Penpot file: [Ledgerly — Service & Invoicing Design](https://design.penpot.app/?screen=workspace&team-id=fd558256-f8c8-8184-8008-c106854a5dd3&file-id=f58314f6-2d68-802a-8009-244e9958e5aa&page-id=f58314f6-2d68-802a-8009-244e9958e5ab)
+Product design is maintained in Penpot: [Ledgerly — Service & Invoicing Design](https://design.penpot.app/?screen=workspace&team-id=fd558256-f8c8-8184-8008-c106854a5dd3&file-id=f58314f6-2d68-802a-8009-244e9958e5aa&page-id=f58314f6-2d68-802a-8009-244e9958e5ab).
 
-The initial Figma exploration was moved to Penpot and completed there. The design system uses shadcn/ui naming and semantic tokens that map directly to `src/app/globals.css`:
+It covers the desktop and mobile screens, dark mode, the collapsed sidebar state, the component library, and shared color and type foundations. The initial Figma exploration was moved to Penpot and completed there. The design system uses shadcn/ui naming and semantic tokens that map directly to `src/app/globals.css`:
 
 - **Cover** — brand framing, value proposition and product preview.
 - **Foundations** — light and dark color tokens, five status tones, type scale, radii, spacing and motion primitives, plus 52 local Penpot color styles.

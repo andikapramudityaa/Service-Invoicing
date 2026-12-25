@@ -21,15 +21,9 @@ A calm, focused invoicing workspace for service businesses. Keep customers and s
 - **Unpaid / Partially paid / Paid** — based on payments recorded against the invoice.
 - **Overdue** — a finalized invoice with a remaining balance past its due date.
 
-## Design
-
-Product design is maintained in Penpot: [Ledgerly — Service & Invoicing Design](https://design.penpot.app/?screen=workspace&team-id=fd558256-f8c8-8184-8008-c106854a5dd3&file-id=f58314f6-2d68-802a-8009-244e9958e5aa&page-id=f58314f6-2d68-802a-8009-244e9958e5ab).
-
-It covers the desktop and mobile screens, dark mode, the collapsed sidebar state, the component library, and shared color and type foundations.
-
 ## Technical documentation
 
-Looking to set up, deploy, or maintain Ledgerly? Setup, configuration, architecture, database and calculation rules, PDF generation, Podman commands, backups, scripts, tests, and project structure live in [TECHNICAL.md](TECHNICAL.md).
+Looking to set up, deploy, or maintain Ledgerly? Setup, configuration, architecture, database and calculation rules, PDF generation, Podman commands, backups, scripts, tests, project structure, and design notes live in [TECHNICAL.md](TECHNICAL.md).
 
 ## License
 
