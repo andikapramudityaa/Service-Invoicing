@@ -19,21 +19,6 @@ Setup, architecture, operations, and maintenance notes for Ledgerly. For the pro
 - Podman 6+ with `podman compose` (optional for local development)
 - No browser is needed for PDF generation.
 
-## Design file
-
-Product design is maintained in Penpot: [Ledgerly — Service & Invoicing Design](https://design.penpot.app/?screen=workspace&team-id=fd558256-f8c8-8184-8008-c106854a5dd3&file-id=f58314f6-2d68-802a-8009-244e9958e5aa&page-id=f58314f6-2d68-802a-8009-244e9958e5ab).
-
-It covers the desktop and mobile screens, dark mode, the collapsed sidebar state, the component library, and shared color and type foundations. The initial Figma exploration was moved to Penpot and completed there. The design system uses shadcn/ui naming and semantic tokens that map directly to `src/app/globals.css`:
-
-- **Cover** — brand framing, value proposition and product preview.
-- **Foundations** — light and dark color tokens, five status tones, type scale, radii, spacing and motion primitives, plus 52 local Penpot color styles.
-- **Components** — Button (variants, sizes, icon pairings), Input (default / focus / error / disabled), Select, Textarea, segmented tabs, Badges, notices, SummaryCard, navigation items, toast and the responsive dialog pattern.
-- **Desktop screens** — Login, Invoices overview, New invoice draft, Finalized invoice detail, Customers, Services, Settings, and the Customer edit modal state.
-- **Mobile screens** — Invoices overview, navigation sheet, Customers list, and the responsive Customer edit modal.
-- **Dark & states** — dark-mode Invoices overview and the collapsed icon-rail sidebar state.
-
-All screens were built from the live UI and design tokens, then exported and visually checked in Penpot. Inter Tight is used in Penpot as a stand-in for Inter; PDFs keep their light print palette.
-
 ## Local development
 
 ```bash
@@ -251,7 +236,7 @@ src/
     api/health/route.ts    container health check
     api/invoices/[id]/pdf/ authenticated PDF download
     login/                 sign-in screen
-    globals.css            shadcn/ui tokens matching the Penpot foundations
+    globals.css            design tokens and theme foundations
     layout.tsx             Inter font, tooltip provider, toaster
   components/
     ui/                    generated shadcn/ui primitives (customized to the design scale)
