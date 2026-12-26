@@ -15,6 +15,7 @@
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx src/lib/db/seed.ts",
     "auth:hash": "node scripts/hash-password.mjs",
+    "screenshots:showcase": "node scripts/capture-showcase.mjs",
     "test:e2e": "playwright test",
     "db:seed:podman": "podman compose --profile seed build seed && podman compose --profile seed run --rm seed"
   },

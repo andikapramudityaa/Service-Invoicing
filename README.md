@@ -2,7 +2,9 @@
 
 A calm, focused invoicing workspace for service businesses. Keep customers and services in one place, create invoices, track payments, and download professional PDFs.
 
-![Ledgerly — Invoices overview](docs/invoices.png)
+![Ledgerly — Invoices overview in light and dark themes](docs/screenshots/invoices-light-dark.webp)
+
+*Invoices overview with the seeded demo data. Also available: [full-resolution light capture](docs/invoices.png), [light](docs/screenshots/invoices-light.png), and [dark](docs/screenshots/invoices-dark.png).*
 
 ## What you can do
 

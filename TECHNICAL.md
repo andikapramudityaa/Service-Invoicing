@@ -201,6 +201,7 @@ podman compose exec app node -e "const D=require('better-sqlite3');const db=new 
 | `npm run test:e2e` | Playwright smoke suite (needs the dev server on `localhost:3000`; global setup reseeds the local DB). |
 | `npm run db:generate` | Generate a Drizzle migration after editing `src/lib/db/schema.ts`. |
 | `npm run db:seed` | Reset the local database (`DATABASE_PATH`, default `./data/app.db`) and insert demo data. |
+| `npm run screenshots:showcase` | Capture the light/dark Invoices showcase and composite it into `docs/screenshots/invoices-light-dark.webp` (see below). |
 | `npm run db:seed:podman` | Build the `seed` container stage and reset the Podman `ledgerly-data` volume, seeding the containerized app. |
 | `npm run auth:hash -- "password"` | Print a password hash for `.env`. |
 
@@ -215,6 +216,21 @@ npm run test:e2e
 ```
 
 The suite runs serially against the local seeded database and covers auth, invoice draft/finalize/PDF/payments/void, draft deletion, customers, services, and settings. Override the target with `BASE_URL=http://localhost:3000 npm run test:e2e` only when the target DB matches the local one (global setup seeds the local `DATABASE_PATH`).
+
+### Showcase screenshots
+
+`npm run screenshots:showcase` logs in, opens `/invoices` at 1440×960 (device scale factor 1), captures the seeded overview in light mode, switches to dark mode through the theme toggle without reloading, then composites the pair into a diagonal split (`docs/screenshots/invoices-light-dark.webp`, dark clipped to the top-left polygon from 72% across the top edge to 48% across the bottom edge, with a 2 px `#27272a` seam). It requires a running server and ImageMagick (`magick`), writes `docs/screenshots/invoices-light.png` and `docs/screenshots/invoices-dark.png`, and checks that the WebP stays under 250 KB.
+
+Use a fresh temp database so the local `data/app.db` is untouched:
+
+```bash
+DATABASE_PATH=/tmp/opencode/ledgerly-capture/app.db npm run db:seed
+DATABASE_PATH=/tmp/opencode/ledgerly-capture/app.db npm run dev -- -p 3100
+# in another terminal
+BASE_URL=http://localhost:3100 npm run screenshots:showcase
+```
+
+For a production server, run `npm run build` first and use `npm run start -- -p 3100` with the same `DATABASE_PATH`. Credentials default to `admin@example.com` / `ledgerly-demo` and can be overridden with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; see the header of `scripts/capture-showcase.mjs` for all output, geometry, and colour overrides.
 
 ## Security and deployment notes
 
