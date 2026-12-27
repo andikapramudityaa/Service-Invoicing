@@ -34,6 +34,7 @@ SESSION_SECRET=<at-least-32-random-characters>
 ADMIN_EMAIL=admin@example.com
 ADMIN_NAME=Administrator
 ADMIN_PASSWORD_HASH=<output from the command below>
+ADMIN_PASSWORD=<the same password, used by local E2E tests>
 COOKIE_SECURE=false
 ```
 
@@ -81,6 +82,7 @@ The untracked local `.env` is configured with the demo admin and `npm run db:see
 | `ADMIN_EMAIL` | Yes | The single admin login email. |
 | `ADMIN_NAME` | No | Display name in the sidebar; defaults to "Administrator". |
 | `ADMIN_PASSWORD_HASH` | Yes | Password hash produced by `npm run auth:hash -- "password"`. |
+| `ADMIN_PASSWORD` | E2E only | Plaintext password used by Playwright tests; must match `ADMIN_PASSWORD_HASH`. The app itself never reads this value. |
 | `COOKIE_SECURE` | No | Set to `true` behind HTTPS so the session cookie gets the `Secure` flag. Defaults to false. |
 
 ## Business rules
@@ -195,7 +197,9 @@ podman compose exec app node -e "const D=require('better-sqlite3');const db=new 
 
 ### E2E tests
 
-Start the dev server first (with the local `.env` whose demo password is `ledgerly-demo`):
+Playwright loads `.env` (with shell environment variables taking precedence) so the tests and seed step use the same `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `DATABASE_PATH` as the app. `ADMIN_PASSWORD` must match the password behind `ADMIN_PASSWORD_HASH`.
+
+Start the dev server first:
 
 ```bash
 npm run dev

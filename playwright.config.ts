@@ -1,4 +1,13 @@
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig } from "@playwright/test";
+
+// Load the same .env the app uses so E2E credentials and the seeded database match it.
+// Existing process environment variables take precedence over values from .env.
+const envPath = path.resolve(process.cwd(), ".env");
+if (fs.existsSync(envPath)) {
+  process.loadEnvFile(envPath);
+}
 
 export default defineConfig({
   testDir: "./e2e",
