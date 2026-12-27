@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { DATE_ONLY_RE, isValidDateOnly } from "@/lib/format";
-import { PAYMENT_METHODS } from "@/lib/types";
+import {
+  EXPENSE_CATEGORIES,
+  EXPENSE_PAYMENT_METHODS,
+  PAYMENT_METHODS,
+  type ExpenseCategory,
+  type ExpensePaymentMethod,
+} from "@/lib/types";
 
 export const CURRENCIES = [
   { code: "USD", label: "USD — US Dollar" },
@@ -161,6 +167,26 @@ export const paymentSchema = z.object({
     .positive("Payment amount must be greater than zero.")
     .max(9_999_999_99, "Payment amount is too large."),
   method: z.enum(PAYMENT_METHODS as [string, ...string[]], "Choose a payment method."),
+  reference: z.string().trim().max(120, "Reference is too long."),
+});
+
+export const expenseSchema = z.object({
+  spentOn: dateOnly,
+  vendor: z
+    .string()
+    .trim()
+    .min(1, "Payee or vendor is required.")
+    .max(120, "Payee or vendor is too long."),
+  category: z.enum(EXPENSE_CATEGORIES as unknown as [ExpenseCategory, ...ExpenseCategory[]]),
+  description: z.string().trim().max(500, "Description is too long."),
+  amountCents: z
+    .number()
+    .int("Enter a valid amount.")
+    .positive("Amount must be greater than zero.")
+    .max(9_999_999_99, "Amount is too large."),
+  paymentMethod: z.enum(
+    EXPENSE_PAYMENT_METHODS as unknown as [ExpensePaymentMethod, ...ExpensePaymentMethod[]],
+  ),
   reference: z.string().trim().max(120, "Reference is too long."),
 });
 

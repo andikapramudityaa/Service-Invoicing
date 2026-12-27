@@ -79,3 +79,32 @@ export interface PaymentInput {
   method: PaymentMethod;
   reference: string;
 }
+
+export const EXPENSE_CATEGORIES = [
+  "Software",
+  "Contractors",
+  "Equipment",
+  "Marketing",
+  "Office",
+  "Travel",
+  "Meals",
+  "Professional fees",
+  "Taxes & fees",
+  "Other",
+] as const;
+
+export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
+
+export const EXPENSE_PAYMENT_METHODS = ["Card", "Bank transfer", "Cash", "Other"] as const;
+
+export type ExpensePaymentMethod = (typeof EXPENSE_PAYMENT_METHODS)[number];
+
+export interface ExpenseInput {
+  spentOn: string;
+  vendor: string;
+  category: ExpenseCategory;
+  description: string;
+  amountCents: number;
+  paymentMethod: ExpensePaymentMethod;
+  reference: string;
+}

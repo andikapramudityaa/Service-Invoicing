@@ -164,9 +164,34 @@ export const payments = sqliteTable(
   (table) => [index("payments_invoice_id_idx").on(table.invoiceId)],
 );
 
+export const expenses = sqliteTable(
+  "expenses",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    spentOn: text("spent_on").notNull(),
+    vendor: text("vendor").notNull(),
+    category: text("category").notNull(),
+    description: text("description").notNull().default(""),
+    amountCents: integer("amount_cents").notNull(),
+    paymentMethod: text("payment_method").notNull(),
+    reference: text("reference").notNull().default(""),
+    createdAt: text("created_at")
+      .notNull()
+      .$defaultFn(() => new Date().toISOString()),
+    updatedAt: text("updated_at")
+      .notNull()
+      .$defaultFn(() => new Date().toISOString()),
+  },
+  (table) => [
+    index("expenses_spent_on_idx").on(table.spentOn),
+    index("expenses_category_idx").on(table.category),
+  ],
+);
+
 export type SettingsRow = typeof settings.$inferSelect;
 export type CustomerRow = typeof customers.$inferSelect;
 export type ServiceRow = typeof services.$inferSelect;
 export type InvoiceRow = typeof invoices.$inferSelect;
 export type InvoiceLineRow = typeof invoiceLines.$inferSelect;
 export type PaymentRow = typeof payments.$inferSelect;
+export type ExpenseRow = typeof expenses.$inferSelect;

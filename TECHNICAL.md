@@ -94,6 +94,9 @@ The untracked local `.env` is configured with the demo admin and `npm run db:see
 - **Numbering** uses `invoicePrefix` + zero-padded 4-digit sequence, allocated at finalization. Existing numbers are skipped if settings were edited manually; numbers are never reused.
 - **Currency** is a single business-wide currency from Settings. Amounts are stored as integer cents; tax rates are stored in basis points; quantities in thousandths.
 - **Tax** is exclusive and computed per line. Line subtotal and tax each round half-up to cents; tax is then grouped by rate for display.
+- **Cashflow** is shown for one selected month at a time, defaulting to the current month in the business timezone. **Cash in** is the sum of payments whose `paidOn` date falls in that month; **Expenses** is the sum of expenses whose `spentOn` date falls in that month; **Net cashflow** is cash in minus expenses. Switching months does not depend on invoice issue/due dates.
+- **Expenses** require a spent date, payee/vendor, category, payment method, and an amount greater than zero; description and reference are optional. Expenses can be created, edited, and permanently deleted. Searching or filtering by category only narrows the visible list and does not change the monthly totals.
+- **Payments and cashflow** stay in sync: recording or removing an invoice payment revalidates the cashflow page so the selected month's cash in and net update immediately. Payments must be removed before an invoice can be voided, so voided invoices never contribute to cash in.
 
 ```text
 line subtotal = round_half_up(quantity × unit price, 2)
@@ -200,7 +203,7 @@ npm run dev
 npm run test:e2e
 ```
 
-The suite runs serially against the local seeded database and covers auth, invoice draft/finalize/PDF/payments/void, draft deletion, customers, services, and settings. Override the target with `BASE_URL=http://localhost:3000 npm run test:e2e` only when the target DB matches the local one (global setup seeds the local `DATABASE_PATH`).
+The suite runs serially against the local seeded database and covers auth, invoice draft/finalize/PDF/payments/void, draft deletion, customers, services, settings, cashflow expenses, and table interactions. Override the target with `BASE_URL=http://localhost:3000 npm run test:e2e` only when the target DB matches the local one (global setup seeds the local `DATABASE_PATH`).
 
 ### Showcase screenshots
 
@@ -232,7 +235,7 @@ For a production server, run `npm run build` first and use `npm run start -- -p 
 ```text
 src/
   app/
-    (app)/                 authenticated pages: invoices, customers, services, settings
+    (app)/                 authenticated pages: invoices, customers, services, cashflow, settings
     api/health/route.ts    container health check
     api/invoices/[id]/pdf/ authenticated PDF download
     login/                 sign-in screen
@@ -244,6 +247,10 @@ src/
     invoice-editor.tsx     draft editor with live totals and service picker
     invoice-actions.tsx    void, delete draft, remove payment dialogs
     payment-dialog-button.tsx
+    expense-table.tsx      searchable/sortable/resizable expense list + mobile edit controls
+    expense-dialog.tsx     responsive create/edit/delete expense modal
+    expense-form.tsx       expense fields and validation
+    expense-category-filter.tsx
     customer-form.tsx, customer-danger-actions.tsx
     service-form.tsx, service-danger-actions.tsx
     settings-form.tsx
@@ -255,8 +262,9 @@ src/
     auth.ts, password.ts   session signing and scrypt password verification
     settings.ts            settings + snapshot builders
     invoices.ts            invoice/payment domain rules and queries
+    cashflow.ts            monthly cash in/out summary and expense CRUD
     customers.ts           customer/service queries
-    actions/               server actions (auth, customers, services, settings, invoices)
+    actions/               server actions (auth, customers, services, settings, invoices, expenses)
     db/                    schema, connection/migrations, seed
     pdf/invoice-pdf.tsx    React-PDF invoice document
 drizzle/                   SQL migration + journal

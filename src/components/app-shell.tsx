@@ -12,6 +12,7 @@ import {
   ReceiptText,
   Search,
   Settings,
+  TrendingUp,
   Users,
   Wrench,
 } from "lucide-react";
@@ -46,6 +47,7 @@ const NAV = [
   { href: "/invoices", label: "Invoices", icon: ReceiptText },
   { href: "/customers", label: "Customers", icon: Users },
   { href: "/services", label: "Services", icon: Wrench },
+  { href: "/cashflow", label: "Cashflow", icon: TrendingUp },
   { href: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -64,6 +66,7 @@ function breadcrumbFor(pathname: string): string {
   if (pathname === "/services/new") return "New service";
   if (/^\/services\/\d+$/.test(pathname)) return "Edit service";
   if (pathname === "/services") return "Services";
+  if (pathname === "/cashflow") return "Cashflow";
   if (pathname === "/settings") return "Settings";
   return "Workspace";
 }

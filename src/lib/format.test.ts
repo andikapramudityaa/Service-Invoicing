@@ -3,13 +3,16 @@ import {
   addDaysISO,
   centsToInput,
   formatMoney,
+  formatMonthLabel,
   formatQuantity,
   formatTaxRate,
   isValidDateOnly,
+  isValidMonth,
   milliToQuantityInput,
   parseMoneyToCents,
   parseQuantityToMilli,
   parseTaxRateToBps,
+  shiftMonth,
 } from "./format";
 
 describe("money parsing and formatting", () => {
@@ -73,5 +76,14 @@ describe("date helpers", () => {
   it("adds days across month and year boundaries", () => {
     expect(addDaysISO("2026-12-30", 5)).toBe("2027-01-04");
     expect(addDaysISO("2026-03-01", -1)).toBe("2026-02-28");
+  });
+
+  it("validates, labels and shifts months", () => {
+    expect(isValidMonth("2026-12")).toBe(true);
+    expect(isValidMonth("2026-13")).toBe(false);
+    expect(isValidMonth("2026-1")).toBe(false);
+    expect(formatMonthLabel("2026-12")).toBe("December 2026");
+    expect(shiftMonth("2026-01", -1)).toBe("2025-12");
+    expect(shiftMonth("2026-12", 1)).toBe("2027-01");
   });
 });

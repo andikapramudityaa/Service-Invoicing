@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import {
   customers,
+  expenses,
   invoiceLines,
   invoices,
   payments,
@@ -22,6 +23,7 @@ async function seed() {
   const db = getDb();
 
   db.delete(payments).run();
+  db.delete(expenses).run();
   db.delete(invoiceLines).run();
   db.delete(invoices).run();
   db.delete(services).run();
@@ -270,6 +272,73 @@ async function seed() {
   // INV-0012 · Juniper Works — unpaid and overdue.
   createInvoice("0012", "Juniper Works", -35, -8, [workshopLine(), notesLine(2), auditLine(2)]);
 
+  const expenseData = [
+    {
+      offset: -4,
+      vendor: "Figma",
+      category: "Software",
+      description: "Design seats · monthly",
+      amountCents: 4_500,
+      paymentMethod: "Card",
+      reference: "Visa •• 4242",
+    },
+    {
+      offset: -7,
+      vendor: "Studio Photographer",
+      category: "Contractors",
+      description: "Product photography · Q4 refresh",
+      amountCents: 85_000,
+      paymentMethod: "Bank transfer",
+      reference: "ACH-2210",
+    },
+    {
+      offset: -10,
+      vendor: "Northstar Coworking",
+      category: "Office",
+      description: "December desk membership",
+      amountCents: 65_000,
+      paymentMethod: "Bank transfer",
+      reference: "ACH-2201",
+    },
+    {
+      offset: -16,
+      vendor: "Delta Air Lines",
+      category: "Travel",
+      description: "Client workshop · San Francisco",
+      amountCents: 41_840,
+      paymentMethod: "Card",
+      reference: "Visa •• 4242",
+    },
+    {
+      offset: -22,
+      vendor: "Google Workspace",
+      category: "Software",
+      description: "Business email & storage",
+      amountCents: 3_000,
+      paymentMethod: "Card",
+      reference: "Visa •• 4242",
+    },
+    {
+      offset: -31,
+      vendor: "Paper & Post",
+      category: "Office",
+      description: "Thank-you cards & packaging",
+      amountCents: 8_620,
+      paymentMethod: "Card",
+      reference: "Visa •• 4242",
+    },
+  ];
+  db.insert(expenses)
+    .values(
+      expenseData.map(({ offset, ...expense }) => ({
+        ...expense,
+        spentOn: addDaysISO(today, offset),
+        createdAt: now,
+        updatedAt: now,
+      })),
+    )
+    .run();
+
   const databasePath = path.resolve(
     process.env.DATABASE_PATH || path.join(process.cwd(), "data", "app.db"),
   );
@@ -278,9 +347,10 @@ async function seed() {
     services: db.select().from(services).all().length,
     invoices: db.select().from(invoices).all().length,
     payments: db.select().from(payments).all().length,
+    expenses: db.select().from(expenses).all().length,
   };
   console.log(
-    `Seeded Ledgerly: ${counts.customers} customers, ${counts.services} services, ${counts.invoices} invoices, ${counts.payments} payments.`,
+    `Seeded Ledgerly: ${counts.customers} customers, ${counts.services} services, ${counts.invoices} invoices, ${counts.payments} payments, ${counts.expenses} expenses.`,
   );
   console.log(`Database: ${databasePath}`);
   console.log(`Business: Northstar Studio · Timezone: ${settings.timezone} · Today: ${today}`);

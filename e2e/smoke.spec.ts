@@ -482,6 +482,104 @@ test("modals fit and work on a narrow mobile viewport", async ({ page }) => {
   await expect(page.getByText("Mobile Modal Customer").filter({ visible: true }).first()).toBeVisible();
 });
 
+test("cashflow expenses can be added, searched, filtered, edited, and deleted", async ({
+  page,
+}) => {
+  await login(page);
+  await page.goto("/cashflow");
+  await expect(page.getByRole("heading", { level: 1, name: "Cashflow" })).toBeVisible();
+  await expect(page.getByText("Cash in", { exact: true })).toBeVisible();
+  await expect(page.getByText("Net cashflow", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /View \d{4}-\d{2} cashflow/ }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "New expense" }).click();
+  let dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.locator("#expense-vendor").fill("E2E Supplies");
+  await dialog.locator("#expense-category").click();
+  await page.getByRole("option", { name: "Office", exact: true }).click();
+  await dialog.locator("#expense-amount").fill("42.50");
+  await dialog.locator("#expense-reference").fill("Test ref");
+  await dialog.locator("#expense-description").fill("E2E test expense");
+  await dialog.getByRole("button", { name: "Add expense" }).click();
+  await expect(dialog).toBeHidden();
+  const table = page.getByRole("table", { name: "Expenses" });
+  await expect(table).toBeVisible();
+  await expect(table.getByText("E2E Supplies", { exact: true })).toBeVisible();
+  await expect(table.getByText("$42.50", { exact: true })).toBeVisible();
+
+  const search = page.getByRole("searchbox", { name: "Search expenses" });
+  await search.fill("E2E Supplies");
+  await search.press("Enter");
+  await expect(page).toHaveURL(/\/cashflow\?q=E2E\+Supplies$|\/cashflow\?q=E2E%20Supplies$/);
+  await expect(table.getByText("E2E Supplies", { exact: true })).toBeVisible();
+  await search.fill("");
+  await search.press("Enter");
+  await page.waitForURL(/\/cashflow$/);
+
+  await page.getByRole("combobox", { name: "Filter expenses by category" }).click();
+  await page.getByRole("option", { name: "Office", exact: true }).click();
+  await page.waitForURL(/category=Office/);
+  await expect(table.getByText("E2E Supplies", { exact: true })).toBeVisible();
+  await expect(table.getByText("Figma", { exact: true })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Edit expense from E2E Supplies" }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.locator("#expense-vendor").fill("E2E Supplies Updated");
+  await dialog.locator("#expense-amount").fill("55.00");
+  await dialog.getByRole("button", { name: "Save changes" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(table.getByText("E2E Supplies Updated", { exact: true })).toBeVisible();
+  await expect(table.getByText("$55.00", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit expense from E2E Supplies Updated" }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Delete" }).click();
+  const confirm = page.getByRole("alertdialog");
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole("button", { name: "Delete expense" }).click();
+  await expect(confirm).toBeHidden();
+  await expect(dialog).toBeHidden();
+  await expect(table.getByText("E2E Supplies Updated", { exact: true })).toHaveCount(0);
+});
+
+test("cashflow page and expense dialog fit mobile and month navigation works", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page);
+  await page.goto("/cashflow");
+  await expect(page.getByRole("heading", { level: 1, name: "Cashflow" })).toBeVisible();
+
+  let viewport = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(viewport.scrollWidth).toBeLessThanOrEqual(viewport.innerWidth);
+
+  await page.getByRole("link", { name: /View \d{4}-\d{2} cashflow/ }).first().click();
+  await page.waitForURL(/\/cashflow\?month=\d{4}-\d{2}$/);
+  await page.getByRole("link", { name: "This month", exact: true }).click();
+  await page.waitForURL(/\/cashflow$/);
+
+  await page.getByRole("button", { name: /Edit expense from/ }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const box = await dialog.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+  await expect(dialog.getByRole("button", { name: "Delete" })).toBeVisible();
+
+  viewport = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(viewport.scrollWidth).toBeLessThanOrEqual(viewport.innerWidth);
+});
+
 test("invoice table fits at 1280px, sorts by column, and persists resized widths", async ({
   page,
 }) => {

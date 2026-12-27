@@ -29,6 +29,7 @@ const AUTH_ERROR = "Your session has expired. Sign in again.";
 function revalidateInvoicePages(invoiceId?: number) {
   revalidatePath("/invoices");
   revalidatePath("/");
+  revalidatePath("/cashflow");
   if (invoiceId) revalidatePath(`/invoices/${invoiceId}`);
 }
 
